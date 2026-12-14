@@ -61,16 +61,16 @@ ORDER BY treatment;
 -- name: duplicate_share_by_arm
 -- If duplicates were a logging bug that hit one arm, they could bias the readout.
 -- Similar shares across arms => they reflect coarse features, not a pipeline fault.
+-- (GROUP BY, not a window: BigQuery can't PARTITION BY FLOAT64 columns.)
 SELECT
   treatment,
-  COUNT(*)                                     AS n_users,
-  AVG(CASE WHEN dup_n > 1 THEN 1 ELSE 0 END)   AS share_rows_in_duplicate_groups
+  SUM(n)                                              AS n_users,
+  SUM(CASE WHEN n > 1 THEN n ELSE 0 END) / SUM(n)     AS share_rows_in_duplicate_groups
 FROM (
-  SELECT
-    treatment,
-    COUNT(*) OVER (PARTITION BY f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11,
-                                treatment, conversion, visit, exposure) AS dup_n
+  SELECT treatment, COUNT(*) AS n
   FROM ${TABLE}
+  GROUP BY f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11,
+           treatment, conversion, visit, exposure
 )
 GROUP BY treatment
 ORDER BY treatment;

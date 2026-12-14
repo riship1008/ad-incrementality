@@ -45,7 +45,9 @@ and features are anonymized. Two things I found that the documentation doesn't m
 - **The file is ordered by arm.** The first 30% of rows are 100% treatment. `head()` sampling, positional splits, or tie-breaking by
   row order would silently remove the control group. I hit this as a real bug (a decile with zero control users), fixed it with
   random tie-breaking, and added a regression test.
-- **1.26M exact-duplicate rows (9.0%)**, equally common in both arms. That reflects coarse features, not a logging fault, so they were kept.
+- **1.26M exact-duplicate rows (9.0%)**. The raw share looks lopsided (17.9% of treatment rows vs. 4.5% of control), but that's an
+  arm-size artifact: identical rows collide more often in the 5.7× larger arm. Downsampled to equal size, the shares match (4.4% vs. 4.5%),
+  so duplicates reflect coarse features, not a logging fault in one arm, and were kept.
 
 ## 3 · Method
 
@@ -60,8 +62,11 @@ and features are anonymized. Two things I found that the documentation doesn't m
 | Targeting | T-learner (conversion), T-learner (visit as a denser proxy), S-learner, response model, random. 60/10/30 split; **policy chosen on validation**, reported on test; AUUC with Poisson-bootstrap CIs; decile calibration | [`03_uplift_modeling`](notebooks/03_uplift_modeling.ipynb) |
 | Decision | budget scenarios at 5–100% targeted, incremental conversions per 1,000, share captured, cost per incremental conversion, bootstrap CIs, **marginal-decile stopping rule** | [`04_budget_simulation`](notebooks/04_budget_simulation.ipynb) |
 
-All SQL is **BigQuery Standard SQL**. It runs unchanged in the BigQuery sandbox ([`scripts/load_bigquery.sh`](scripts/load_bigquery.sh)) and locally
-in DuckDB, which is how the full pipeline reproduces offline in ~30 minutes on a laptop.
+All SQL is **BigQuery Standard SQL**. The full 13.98M-row table is loaded in BigQuery ([`scripts/load_bigquery.sh`](scripts/load_bigquery.sh)),
+and every query was run there ([`reports/bigquery_outputs/`](reports/bigquery_outputs/)). The same files run locally in DuckDB, so the
+pipeline also reproduces offline. **All 10 shared queries return identical results in both engines** (max relative difference ~1e-11, float rounding).
+Running on BigQuery also caught one portability bug: a window `PARTITION BY` over FLOAT64 columns, which DuckDB allows and BigQuery rejects;
+it is now a `GROUP BY` that is valid in both.
 
 ## 4 · Results
 
@@ -152,6 +157,6 @@ Every number above is written by the notebook cell that computes it to [`reports
 sql/                 BigQuery-dialect SQL (quality, SRM, readout, exposure)
 src/incrementality/  stats.py · uplift.py · simulate.py · data.py · sql.py · export.py · viz.py
 notebooks/           01 data quality → 02 readout → 03 targeting models → 04 budget decision
-tests/               15 unit tests: stats match statsmodels, CI coverage, known-effect recovery, regression tests
+tests/               18 unit tests: stats match statsmodels, CI coverage, known-effect recovery, regression tests
 reports/             figures/, tableau/ extracts, metrics.json, TABLEAU_GUIDE.md, interview_prep.md
 ```
