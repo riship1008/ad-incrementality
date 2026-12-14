@@ -1,0 +1,357 @@
+{
+  "data_quality": {
+    "n_rows": 13979592,
+    "null_cells": 0,
+    "excess_duplicate_rows": 1259545,
+    "excess_duplicate_share": 0.09009883836380919,
+    "dup_share_treatment": 0.1789102687909394,
+    "dup_share_control": 0.04540956642951124,
+    "conversion_without_visit": 0,
+    "control_users_exposed": 0,
+    "n_treatment": 11882655,
+    "n_control": 2096937,
+    "overall_visit_rate": 0.046992000911042324,
+    "overall_conversion_rate": 0.002916680257907384,
+    "exposure_rate_treatment": 0.036036727482199896
+  },
+  "row_order": {
+    "treatment_share_by_file_tenth": [
+      1.0,
+      1.0,
+      1.0,
+      0.9857,
+      0.1338,
+      0.87,
+      0.9139,
+      0.7971,
+      0.9745,
+      0.825
+    ]
+  },
+  "srm": {
+    "n_treatment": 11882655,
+    "n_control": 2096937,
+    "observed_treatment_share": 0.8500001287591226,
+    "expected_treatment_share": 0.85,
+    "chi2": 1.817775848947767e-06,
+    "p_value": 0.9989242531217909,
+    "srm_detected": false
+  },
+  "readout": {
+    "visit": {
+      "metric": "visit",
+      "n_treatment": 11882655,
+      "n_control": 2096937,
+      "rate_treatment": 0.048543360048743316,
+      "rate_control": 0.03820095691954503,
+      "abs_lift": 0.010342403129198284,
+      "abs_ci_low": 0.010055628213713731,
+      "abs_ci_high": 0.010629178044682837,
+      "rel_lift": 0.27073675539019604,
+      "rel_ci_low": 0.26156617437512963,
+      "rel_ci_high": 0.2799739992231647,
+      "z": 65.24742956249247,
+      "p_value": 0.0
+    },
+    "conversion": {
+      "metric": "conversion",
+      "n_treatment": 11882655,
+      "n_control": 2096937,
+      "rate_treatment": 0.0030894610674129645,
+      "rate_control": 0.0019375880152813366,
+      "abs_lift": 0.0011518730521316279,
+      "abs_ci_low": 0.0010845057902364738,
+      "abs_ci_high": 0.001219240314026782,
+      "rel_lift": 0.5944881177252619,
+      "rel_ci_low": 0.5436975782271105,
+      "rel_ci_high": 0.6469497610321502,
+      "z": 28.516529408977203,
+      "p_value": 7.308263285838683e-179
+    }
+  },
+  "power": {
+    "mde_full": {
+      "visit": {
+        "baseline_rate": 0.03820095691954503,
+        "mde_abs": 0.00040223600391407354,
+        "mde_rel": 0.01052947455638931,
+        "alpha": 0.05,
+        "power": 0.8
+      },
+      "conversion": {
+        "baseline_rate": 0.0019375880152813366,
+        "mde_abs": 9.228077217163973e-05,
+        "mde_rel": 0.04762662209088892,
+        "alpha": 0.05,
+        "power": 0.8
+      }
+    },
+    "conversion_mde_rel_1M_users": 0.17807250787780285,
+    "n_per_arm_for_5pct_conversion_lift": 3315100
+  },
+  "cuped": {
+    "visit": {
+      "theta": 1.0001024041098374,
+      "corr_y_covariate": 0.5782648164326014,
+      "raw_ate": 0.010342403129198284,
+      "raw_se": 0.00014631645066032718,
+      "raw_ci": [
+        0.010055628155558312,
+        0.010629178102838257
+      ],
+      "cuped_ate": 0.006350891858238797,
+      "cuped_se": 0.00012180136751135399,
+      "cuped_ci": [
+        0.006112165564648816,
+        0.006589618151828778
+      ],
+      "variance_reduction": 0.3070242875410102,
+      "ci_width_reduction": 0.16754837230083464
+    },
+    "conversion": {
+      "theta": 0.4773224217681162,
+      "corr_y_covariate": 0.28290083477053213,
+      "raw_ate": 0.0011518730521316279,
+      "raw_se": 3.4371690289992735e-05,
+      "raw_ci": [
+        0.001084505777075477,
+        0.0012192403271877787
+      ],
+      "cuped_ate": 0.0010538885878141721,
+      "cuped_se": 3.3112407276866946e-05,
+      "cuped_ci": [
+        0.0009889894621100909,
+        0.0011187877135182534
+      ],
+      "variance_reduction": 0.07193214481662369,
+      "ci_width_reduction": 0.036637215176247184
+    }
+  },
+  "exposure": {
+    "visit": {
+      "itt": 0.010342403129198284,
+      "itt_se": 0.00014631645066032718,
+      "itt_ci": [
+        0.010055628155558312,
+        0.010629178102838257
+      ],
+      "compliance_rate": 0.036036727482199896,
+      "exposure_rate_treatment": 0.036036727482199896,
+      "exposure_rate_control": 0.0,
+      "cace": 0.28699618005843747,
+      "cace_se": 0.0040224468692660435,
+      "cace_ci": [
+        0.27911232906495015,
+        0.2948800310519248
+      ],
+      "rate_exposed": 0.4145376589166114,
+      "rate_unexposed": 0.035377872954636354,
+      "naive_diff": 0.379159785961975,
+      "naive_rel": 10.717427428386003,
+      "naive_overstatement_x": 1.3211318209349387
+    },
+    "conversion": {
+      "itt": 0.0011518730521316279,
+      "itt_se": 3.4371690289992735e-05,
+      "itt_ci": [
+        0.001084505777075477,
+        0.0012192403271877787
+      ],
+      "compliance_rate": 0.036036727482199896,
+      "exposure_rate_treatment": 0.036036727482199896,
+      "exposure_rate_control": 0.0,
+      "cace": 0.031963863885825596,
+      "cace_se": 0.0009510303724118515,
+      "cace_ci": [
+        0.03009987860769465,
+        0.033827849163956536
+      ],
+      "rate_exposed": 0.053784106937685074,
+      "rate_unexposed": 0.0013093131474432862,
+      "naive_diff": 0.05247479379024179,
+      "naive_rel": 40.07810804673431,
+      "naive_overstatement_x": 1.6416911915806205
+    }
+  },
+  "heterogeneity": {
+    "top_decile_share_of_incremental": 0.8156277474525296,
+    "bottom5_deciles_share_of_incremental": 0.06948826395434908
+  },
+  "verdict": {
+    "text": "The campaign worked. Randomly assigning users to be eligible for ads raised conversion from 0.194% to 0.309%, a +59.4% relative lift (95% CI +54.4% to +64.7%; z = 28.5, p < 1e-100). Visits rose +27.1% (95% CI +26.2% to +28.0%). The 85/15 split matches design (SRM p = 1.00), so the result is trustworthy. Per eligible user the effect is small (1.15 extra conversions per 1,000 users) because only 3.6% of treated users actually saw an ad; among users who did, ads raised conversion by 3.20 pp (IV estimate). The naive exposed-vs-unexposed comparison would overstate that by 1.64x. Lift is concentrated: the top propensity decile holds 82% of incremental conversions, so targeting can cut spend without losing much lift (notebooks 03\u201304)."
+  },
+  "uplift_models": {
+    "best_uplift_learner": "S-learner (conversion)",
+    "best_policy": "response model",
+    "validation": {
+      "response model": {
+        "auuc": 0.3942259743308688,
+        "ci_low": 0.35916379268395965,
+        "ci_high": 0.41965706325563046
+      },
+      "S-learner (conversion)": {
+        "auuc": 0.3527667883127876,
+        "ci_low": 0.2947076590253485,
+        "ci_high": 0.40837347940796365
+      },
+      "T-learner (visit)": {
+        "auuc": 0.3221469365639481,
+        "ci_low": 0.2559100736921739,
+        "ci_high": 0.4092950207805707
+      },
+      "T-learner (conversion)": {
+        "auuc": 0.23914363652486081,
+        "ci_low": 0.15346936151928178,
+        "ci_high": 0.32068201822155046
+      }
+    },
+    "test": {
+      "response model": {
+        "auuc_conversion": 0.39598439736600644,
+        "auuc_conv_ci_low": 0.37761212245332715,
+        "auuc_conv_ci_high": 0.4161355961773827,
+        "auuc_visit": 0.34581611239129084,
+        "auuc_visit_ci_low": 0.33696567485334156,
+        "auuc_visit_ci_high": 0.3546046983496322
+      },
+      "T-learner (visit)": {
+        "auuc_conversion": 0.352575471324746,
+        "auuc_conv_ci_low": 0.30903676290933535,
+        "auuc_conv_ci_high": 0.39452081835386926,
+        "auuc_visit": 0.35268412198598387,
+        "auuc_visit_ci_low": 0.3287383878046629,
+        "auuc_visit_ci_high": 0.37248176385408616
+      },
+      "S-learner (conversion)": {
+        "auuc_conversion": 0.33883252534135333,
+        "auuc_conv_ci_low": 0.30852570594575424,
+        "auuc_conv_ci_high": 0.3639176077542304,
+        "auuc_visit": 0.3336084083603962,
+        "auuc_visit_ci_low": 0.3207724656361892,
+        "auuc_visit_ci_high": 0.3468727365763678
+      },
+      "T-learner (conversion)": {
+        "auuc_conversion": 0.27893781219005087,
+        "auuc_conv_ci_low": 0.23733706747034375,
+        "auuc_conv_ci_high": 0.31727290035468,
+        "auuc_visit": 0.30997044220648096,
+        "auuc_visit_ci_low": 0.29336620354839615,
+        "auuc_visit_ci_high": 0.3270131818910807
+      },
+      "random": {
+        "auuc_conversion": -0.017428964280966464,
+        "auuc_conv_ci_low": -0.050540269185922575,
+        "auuc_conv_ci_high": 0.012540002365703282,
+        "auuc_visit": 0.0012723183140818106,
+        "auuc_visit_ci_low": -0.012524125133027093,
+        "auuc_visit_ci_high": 0.01720077273961307
+      }
+    },
+    "fit_seconds": {
+      "T-learner (conversion)": 45.567726135253906,
+      "T-learner (visit)": 58.189213037490845,
+      "S-learner (conversion)": 10.295220136642456,
+      "response model": 35.11792206764221
+    },
+    "n_train": 8387754,
+    "n_val": 1397960,
+    "n_test": 4193878,
+    "train_control_conversions": 2438
+  },
+  "persuadable_vs_likely": {
+    "top20_overlap_uplift_vs_response": 0.9037346129772585,
+    "response_top_decile_control_rate": 0.018017079775046865,
+    "response_top_decile_treated_rate": 0.026240066339575704,
+    "response_top_decile_share_converting_anyway": 0.6866247799028316,
+    "uplift_top_decile_lift": 0.00749350130203762,
+    "response_top_decile_lift": 0.008222986564528838
+  },
+  "multiplicative_effect_test": {
+    "pooled_rel_lift": 0.4537233371169547,
+    "cochran_q": 10.971970268304787,
+    "df": 9,
+    "p_value": 0.27763513033230025,
+    "i_squared": 0.17972799962840805,
+    "segments_used": 10
+  },
+  "calibration": {
+    "model": "S-learner (conversion)",
+    "spearman_pred_vs_observed_deciles": 0.5052636690792
+  },
+  "decision_SIMULATED": {
+    "policy_model": "response model",
+    "recommended_frac": 0.4,
+    "share_of_incremental_captured": 0.9458157029766908,
+    "share_ci": [
+      0.925726863393728,
+      0.9655968861990394
+    ],
+    "cost_share": 0.4,
+    "incr_per_1000_recommended": 2.7230724356664093,
+    "incr_per_1000_recommended_ci": [
+      2.438441808872382,
+      3.0710268362608213
+    ],
+    "incr_per_1000_everyone": 1.1516291924933364,
+    "efficiency_multiple": 2.364539257441727,
+    "best_uplift_learner": "S-learner (conversion)",
+    "uplift_learner_share_same_budget": 0.8744879461880366,
+    "projected_incr_conversions_recommended": 15226.97665482506,
+    "projected_incr_conversions_everyone": 16099.306246346305,
+    "projected_incr_conversions_forgone": 872.3295915212439,
+    "projected_cost_recommended_usd": 55918.36800000001,
+    "projected_cost_everyone_usd": 139795.92,
+    "projected_cost_saved_usd": 83877.552,
+    "cost_per_incr_conv_recommended": 3.6723224358711306,
+    "cost_per_incr_conv_everyone": 8.683350565601318,
+    "assumed_cost_per_1000_targeted": 10.0,
+    "label": "SIMULATED on held-out test set; costs are assumptions",
+    "top10_share__response model": 0.7140244522174266,
+    "top10_share__S-learner (conversion)": 0.650681315296336,
+    "top10_share__random": 0.0898188203240965,
+    "top20_share__response model": 0.8274727776819237,
+    "top20_share__S-learner (conversion)": 0.7825336467543181,
+    "top20_share__random": 0.19224750978235342,
+    "top30_share__response model": 0.9031468627385668,
+    "top30_share__S-learner (conversion)": 0.8386772484414753,
+    "top30_share__random": 0.2847870445009165
+  },
+  "recommendation": {
+    "text": "[SIMULATED] Target the top 40% of users ranked by the response model. This captures 95% (95% CI 93%\u201397%) of the campaign's incremental conversions at 40% of the targeting cost, 2.4x the incremental conversions per dollar of targeting everyone. Cost per incremental conversion falls from $8.68 to $3.67 (at an assumed $10 per 1,000 users)."
+  },
+  "break_even_SIMULATED": {
+    "cost_per_1000": 10.0,
+    "table": [
+      {
+        "frac_targeted": 0.1,
+        "S-learner (conversion)": 1.3345012929481017,
+        "random": 9.667629272204723,
+        "response model": 1.2161138933876683
+      },
+      {
+        "frac_targeted": 0.2,
+        "S-learner (conversion)": 2.2192912986213145,
+        "random": 9.033511617842938,
+        "response model": 2.098764043918591
+      },
+      {
+        "frac_targeted": 0.3,
+        "S-learner (conversion)": 3.106087800189298,
+        "random": 9.147203919495754,
+        "response model": 2.8843649656063346
+      },
+      {
+        "frac_targeted": 0.5,
+        "S-learner (conversion)": 4.8856686236626015,
+        "random": 9.332020451523043,
+        "response model": 4.509584726021111
+      },
+      {
+        "frac_targeted": 1.0,
+        "S-learner (conversion)": 8.683350565601318,
+        "random": 8.683350565601318,
+        "response model": 8.683350565601318
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+section,metric,kpi,value,format,ci_low,ci_high
+Readout,visit,control rate,0.03820095691954503,pct,,
+Readout,visit,treatment rate,0.048543360048743316,pct,,
+Readout,visit,relative lift,0.27073675539019604,pct,0.26156617437512963,0.2799739992231647
+Readout,visit,absolute lift (pp),1.0342403129198283,num,1.0055628213713732,1.0629178044682837
+Readout,visit,z,65.24742956249247,num,,
+Readout,conversion,control rate,0.0019375880152813366,pct,,
+Readout,conversion,treatment rate,0.0030894610674129645,pct,,
+Readout,conversion,relative lift,0.5944881177252619,pct,0.5436975782271105,0.6469497610321502
+Readout,conversion,absolute lift (pp),0.11518730521316278,num,0.10845057902364738,0.12192403140267818
+Readout,conversion,z,28.516529408977203,num,,
+Exposure,conversion,ITT (pp),0.11518730521316278,num,,
+Exposure,conversion,CACE (pp),3.1963863885825594,num,3.0099878607694652,3.3827849163956536
+Exposure,conversion,naive exposed-unexposed (pp),5.2474793790241785,num,,
+Exposure,conversion,exposure rate,0.036036727482199896,pct,,
+Trust,all,SRM p-value,0.9989242531217909,num,,
+Trust,all,users,13979592.0,int,,
+CUPED,visit,CI width reduction,0.16754837230083464,pct,,
+CUPED,conversion,CI width reduction,0.036637215176247184,pct,,
+Decision (SIMULATED),conversion,recommended % targeted,0.4,pct,,
+Decision (SIMULATED),conversion,% incremental captured,0.9458157029766908,pct,0.925726863393728,0.9655968861990394
+Decision (SIMULATED),conversion,efficiency vs everyone (x),2.364539257441727,num,,
