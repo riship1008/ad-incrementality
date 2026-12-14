@@ -25,7 +25,7 @@ A randomized-experiment readout and targeting decision on **13,979,592 users** f
 
 ![Simulated budget scenarios](reports/figures/08_budget_scenarios.png)
 
-**Dashboard:** _Tableau Public link goes here after publishing_ (build steps: [`reports/TABLEAU_GUIDE.md`](reports/TABLEAU_GUIDE.md))
+**Dashboard:** **[Interactive Tableau Public dashboard](https://public.tableau.com/app/profile/rishi.patel5290/viz/AdIncrementalityandTargetingCriteoUplift13_9Musers/Doadscauseconversionsandwhoshouldwetarget)** (build steps: [`reports/TABLEAU_GUIDE.md`](reports/TABLEAU_GUIDE.md))
 
 ---
 
